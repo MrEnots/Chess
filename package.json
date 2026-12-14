@@ -1,0 +1,26 @@
+{
+  "name": "chess-practice-arena",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrEnots/Chess.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/MrEnots/Chess/issues"
+  },
+  "homepage": "https://github.com/MrEnots/Chess#readme",
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "stockfish": "^19.0.2"
+  },
+  "private": true
+}
