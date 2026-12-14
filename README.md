@@ -20,3 +20,20 @@ Open http://localhost:8000. No backend, external API, or build step is required.
 
 - chess.js 1.4.0 (BSD-2-Clause): [source](https://github.com/jhlywa/chess.js/tree/v1.4.0), license in vendor/chess-LICENSE.txt.
 - Stockfish.js 19.0.2, lite single-threaded build (GPL-3.0): [corresponding source and build instructions](https://github.com/nmrugg/stockfish.js/tree/v19.0.2), [upstream release](https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.2), license in vendor/stockfish-LICENSE.txt. Unmodified engine binaries from the npm package.
+
+## Analysis and sharing
+
+The two analysis settings enable a live positional evaluation bar and per-move
+quality icons. A separate unrestricted Stockfish worker calculates evaluations,
+so these aids do not modify the opponent's configured strength.
+
+After a game finishes, Game Review provides estimated per-side accuracy, a
+move-quality breakdown, an interactive evaluation graph, replay navigation,
+opening recognition for common openings, and engine recommendations with a best
+move preview. Ratings and categories (including experimental great/brilliant
+move heuristics) are independent estimates rather than Chess.com's proprietary
+formulas.
+
+Share copies a self-contained URL containing the move sequence, player color,
+bot rating and resignation status. Recipients can replay and review the game
+without an account or server. The link is a snapshot; it is not multiplayer.

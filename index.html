@@ -14,12 +14,18 @@
 <div class="arena">
 <section class="game-panel" aria-label="Chess game">
 <div class="player" id="top-player"></div>
+<div class="board-frame" id="board-frame">
+<div class="eval-bar" id="eval-bar" role="img" aria-label="Position evaluation"><div id="eval-fill"></div><span id="eval-label">…</span></div>
 <div class="board-wrap">
 <div id="board" aria-label="Chess board" role="group"></div>
 <div id="promotion" class="promotion" hidden><div class="promotion-card"><h2>Promote pawn</h2><p>Choose your new piece.</p><div id="promotion-options"></div><button id="cancel-promotion" class="secondary">Cancel</button></div></div>
 </div>
+</div>
 <div class="player" id="bottom-player"></div>
-<div class="board-actions"><button id="flip" class="secondary" title="Flip board">⇅ <span>Flip board</span></button><button id="undo" class="secondary">↶ <span>Undo turn</span></button><button id="copy" class="secondary">⧉ <span>Copy PGN</span></button></div>
+<div class="board-actions"><button id="flip" class="secondary" title="Flip board">⇅ <span>Flip board</span></button><button id="undo" class="secondary">↶ <span>Undo turn</span></button><button id="copy" class="secondary">⧉ <span>PGN</span></button><button id="share" class="secondary">↗ <span>Share</span></button></div>
+<div id="replay-controls" class="replay-controls" hidden><button id="first-move" class="secondary" aria-label="First position">|◀</button><button id="prev-move" class="secondary" aria-label="Previous position">◀</button><span id="replay-position">Start</span><button id="next-move" class="secondary" aria-label="Next position">▶</button><button id="last-move" class="secondary" aria-label="Final position">▶|</button></div>
+<div id="analysis-detail" class="analysis-detail" hidden><div id="review-move-title">Select a move</div><p id="review-coach">See what the engine recommends.</p><div id="line-detail"></div><button id="best-line" class="secondary" hidden>Show best move</button><button id="next-error" class="secondary">Next missed opportunity</button></div>
+
 </section>
 <aside class="sidebar">
 <section class="panel settings">
@@ -35,14 +41,23 @@
 <button class="color-choice" data-color="b" role="radio" aria-checked="false"><img src="assets/pieces/bk.png" alt="">Black</button>
 <button class="color-choice" data-color="random" role="radio" aria-checked="false"><span class="random-symbol">?</span>Random</button>
 </div>
-<button id="new-game" class="primary">New game <span>↗</span></button>
+<div class="divider"></div><h3>Analysis settings</h3><label class="toggle-row"><span>Evaluation bar</span><input id="show-eval" type="checkbox" checked></label><label class="toggle-row"><span>Move quality icons</span><input id="show-quality" type="checkbox" checked></label><button id="new-game" class="primary">New game <span>↗</span></button>
 </section>
 <section class="panel history">
-<div class="panel-title"><span class="eyebrow">LIVE GAME</span><span class="number">02</span></div>
+<div class="panel-title"><span class="eyebrow" id="history-heading">LIVE GAME</span><span class="number">02</span></div>
 <div class="game-status" aria-live="polite"><span id="status-dot"></span><div><strong id="status">Your turn</strong><small id="status-detail"></small></div></div>
 <div class="history-heading"><h3>Move history</h3><span id="move-count">0 moves</span></div>
 <div class="move-table"><div class="move-header"><span>#</span><span>White</span><span>Black</span></div><div id="moves"><p class="empty">Moves will appear here.</p></div></div>
-<button id="resign" class="resign">Resign game</button>
+<button id="review" class="primary review-button" hidden>Game review <span>↗</span></button><button id="resign" class="resign">Resign game</button>
+</section>
+<section class="panel review-panel" id="review-panel" hidden>
+<div class="panel-title"><span class="eyebrow">GAME REVIEW</span><span class="number">03</span></div>
+<h2>Performance</h2><div class="opening-label" id="review-opening"></div><p class="muted review-progress" id="review-progress" aria-live="polite">Preparing analysis…</p>
+<progress id="analysis-progress" value="0" max="1"></progress>
+<div class="accuracy-grid"><div><span>WHITE ACCURACY</span><strong id="white-accuracy">—</strong></div><div><span>BLACK ACCURACY</span><strong id="black-accuracy">—</strong></div></div>
+<div class="review-chart"><p>Evaluation by half-move</p><svg id="eval-graph" viewBox="0 0 300 104" role="img" aria-label="Evaluation graph"></svg><div class="graph-labels"><span>White advantage</span><span>Black advantage</span></div></div>
+<div class="review-breakdown"><div class="breakdown-header"><span>Move quality</span><span>White</span><span>Black</span></div><div id="breakdown"></div></div>
+<p class="review-disclaimer">Engine-derived estimates, not official Chess.com accuracy or classifications. Analysis may change with search depth.</p><button id="exit-review" class="secondary">Back to game</button>
 </section>
 </aside>
 </div>
