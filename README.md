@@ -37,3 +37,12 @@ formulas.
 Share copies a self-contained URL containing the move sequence, player color,
 bot rating and resignation status. Recipients can replay and review the game
 without an account or server. The link is a snapshot; it is not multiplayer.
+
+### Missed opportunities
+
+Live move-quality feedback explains your most recent missed win, including the
+stronger legal move, the engine's predicted reply and evaluation change, and
+both candidate continuations. Game Review provides the same comparison for
+misses, blunders, mistakes, and inaccuracies; Show best move previews the
+recommended move on the board. Tactical descriptions are derived from the
+engine's legal principal variations, not a separate language model.

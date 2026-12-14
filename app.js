@@ -1,5 +1,5 @@
 import { Chess } from './vendor/chess.js';
-import {Analyzer,uci,fromUci,keyOf,winChance,scoreText,classify,categories,category,variation,encodeGame,decodeGame} from './analysis.js';
+import {Analyzer,uci,fromUci,keyOf,winChance,scoreText,classify,categories,category,variation,encodeGame,decodeGame,explainMove} from './analysis.js';
 
 const $ = id => document.getElementById(id);
 const game = new Chess();
@@ -36,13 +36,40 @@ function updateEval(){
   label.classList.toggle('on-light',share>=.5);label.classList.toggle('on-dark',share<.5);
   bar.setAttribute('aria-label',score?('Position evaluation: '+scoreText(score)+' from White’s perspective'):'Position evaluation pending');
 }
+function appendExplanation(root,explanation){
+  root.replaceChildren();
+  if(!explanation)return;
+  for(const [label,body] of [
+    ['Better move',explanation.recommendation],
+    ['Why',explanation.reason],
+    ['Evaluation',explanation.evaluation],
+    ['Recommended line',explanation.bestLine],
+    ['Played line',explanation.playedLine]
+  ]){
+    if(!body)continue;
+    const row=document.createElement('div');row.className='explanation-row';
+    const title=document.createElement('strong');title.textContent=label;
+    const text=document.createElement('span');text.textContent=body;
+    row.append(title,text);root.append(row);
+  }
+}
+function renderLiveMiss(){
+  const panel=$('live-miss'),moves=history();
+  const index=moves.findLastIndex(m=>m.color===human);
+  const rating=index>=0?ratingAt(moves,index+1):null;
+  const feedback=!reviewing&&!shared&&$('show-quality').checked&&rating?.type==='miss'?explainMove(moves.slice(0,index),moves[index],rating):null;
+  panel.hidden=!feedback;
+  if(!feedback)return;
+  const title=$('live-miss-title');title.replaceChildren(iconFor(rating),document.createTextNode('Missed win · '+moves[index].san));
+  appendExplanation($('live-miss-body'),feedback);
+}
 function updateBoardQuality(){
   document.querySelectorAll('#board .quality-icon').forEach(e=>e.remove());
   if((reviewing||$('show-quality').checked)&&!showBest){
     const moves=history(),i=viewedMoves().length,rating=ratingAt(moves,i);
     if(rating){document.querySelector('[data-square="'+moves[i-1].to+'"]')?.append(iconFor(rating))}
   }
-  updateEval();
+  updateEval();renderLiveMiss();
 }
 async function runAnalysis(){
   if(analysisRunning||analysisFailed||!wantsAnalysis())return;
@@ -338,7 +365,7 @@ function renderReview(){
   $('replay-position').textContent=(showBest?'Best move preview · ':'')+(replayIndex?replayIndex+' / '+len:'Start');
   $('first-move').disabled=$('prev-move').disabled=replayIndex===0;
   $('next-move').disabled=$('last-move').disabled=replayIndex===len;
-  const title=$('review-move-title'), coach=$('review-coach'), line=$('line-detail');title.replaceChildren();line.textContent='';
+  const title=$('review-move-title'), coach=$('review-coach'), line=$('line-detail');title.replaceChildren();line.textContent='';$('review-explanation').replaceChildren();
   const m=moves[replayIndex-1],r=ratingAt(moves,replayIndex),before=scoreAt(moves,replayIndex-1);
   $('best-line').hidden=!m||!before?.best;
   $('best-line').textContent=showBest?'Return to played move':'Show best move';
@@ -350,7 +377,12 @@ function renderReview(){
       coach.textContent=r.type==='brilliant'?'A strong move with a possible material sacrifice (heuristic).':r.type==='great'?'The engine found this substantially stronger than its next choice.':r.type==='best'?'This matches the engine’s top move.':r.type==='excellent'||r.type==='good'?'A solid move with little change in the position.':r.type==='miss'?'A strong winning opportunity was lost.':'This move lost approximately '+delta+' percentage points of estimated winning chances.';
       line.textContent='Evaluation: '+scoreText(r.before)+' → '+scoreText(r.after)+' (White perspective).';
     }else coach.textContent='Waiting for position analysis…';
-    if(before?.best){const pv=variation(moves.slice(0,replayIndex-1),before.pv.length?before.pv:[before.best]);line.textContent+=(line.textContent?' • ':'')+'Best line: '+pv}
+    const feedback=r&&['miss','blunder','mistake','inaccuracy'].includes(r.type)?explainMove(moves.slice(0,replayIndex-1),m,r):null;
+    if(feedback){
+      coach.textContent='Better move: '+feedback.recommendation+' instead of '+m.san+'.';
+      appendExplanation($('review-explanation'),feedback);
+      line.textContent='';
+    }else if(before?.best){const pv=variation(moves.slice(0,replayIndex-1),before.pv.length?before.pv:[before.best]);line.textContent+=(line.textContent?' • ':'')+'Best line: '+pv}
   }
 }
 $('review').onclick=openReview;

@@ -24,7 +24,8 @@
 <div class="player" id="bottom-player"></div>
 <div class="board-actions"><button id="flip" class="secondary" title="Flip board">⇅ <span>Flip board</span></button><button id="undo" class="secondary">↶ <span>Undo turn</span></button><button id="copy" class="secondary">⧉ <span>PGN</span></button><button id="share" class="secondary">↗ <span>Share</span></button></div>
 <div id="replay-controls" class="replay-controls" hidden><button id="first-move" class="secondary" aria-label="First position">|◀</button><button id="prev-move" class="secondary" aria-label="Previous position">◀</button><span id="replay-position">Start</span><button id="next-move" class="secondary" aria-label="Next position">▶</button><button id="last-move" class="secondary" aria-label="Final position">▶|</button></div>
-<div id="analysis-detail" class="analysis-detail" hidden><div id="review-move-title">Select a move</div><p id="review-coach">See what the engine recommends.</p><div id="line-detail"></div><button id="best-line" class="secondary" hidden>Show best move</button><button id="next-error" class="secondary">Next missed opportunity</button></div>
+<div id="live-miss" class="analysis-detail live-miss" hidden aria-live="polite"><div id="live-miss-title" class="miss-title"></div><div id="live-miss-body" class="move-explanation"></div></div>
+<div id="analysis-detail" class="analysis-detail" hidden><div id="review-move-title">Select a move</div><p id="review-coach">See what the engine recommends.</p><div id="line-detail"></div><div id="review-explanation" class="move-explanation"></div><button id="best-line" class="secondary" hidden>Show best move</button><button id="next-error" class="secondary">Next missed opportunity</button></div>
 
 </section>
 <aside class="sidebar">
